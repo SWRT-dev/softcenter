@@ -102,10 +102,11 @@ install_now(){
 	cp -rf /tmp/${module}/scripts/* /jffs/softcenter/scripts/
 	cp -rf /tmp/${module}/webs/* /jffs/softcenter/webs/
 	cp -rf /tmp/${module}/uninstall.sh /jffs/softcenter/scripts/uninstall_${module}.sh
+	cd /jffs/softcenter/bin && ln -sf tailscaled tailscale
 	[ ! -L "/jffs/softcenter/init.d/S96tailscale.sh" ] && ln -sf /jffs/softcenter/scripts/tailscale_config.sh /jffs/softcenter/init.d/S96tailscale.sh
 	[ ! -L "/jffs/softcenter/init.d/N96tailscale.sh" ] && ln -sf /jffs/softcenter/scripts/tailscale_config.sh /jffs/softcenter/init.d/N96tailscale.sh
 	# Permissions
-	chmod 755 /jffs/softcenter/bin/tailscale* >/dev/null 2>&1
+	chmod 755 /jffs/softcenter/bin/tailscaled >/dev/null 2>&1
 	chmod 755 /jffs/softcenter/scripts/tailscale*.sh >/dev/null 2>&1
 
 	# intall different UI

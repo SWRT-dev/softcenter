@@ -1,10 +1,10 @@
 {
-"version":"0.1.4",
-"md5":"dd73da2ffe19ca7449dc3240e54faed1",
+"version":"0.1.5",
+"md5":"fd7d4b91a4e10eb8f4b631a75369cf2e",
 "arch":"arm64",
 "home_url":"Module_tailscale.asp",
 "title":"tailscale",
 "description":"tailscale",
 "rc_support":"",
-"build_date":"2026-09-20_13:52:01"
+"build_date":"2026-12-10_12:26:29"
 }

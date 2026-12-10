@@ -26,15 +26,15 @@
         },
         {
             "arch": "arm",
-            "build_date": "2026-09-20_13:52:00",
+            "build_date": "2026-12-10_12:26:28",
             "description": "tailscale",
             "home_url": "Module_tailscale.asp",
-            "md5": "2161f2871891236a1525bd1214ed9305",
+            "md5": "af96ad4d75df36ff56d9691df5b33191",
             "name": "tailscale",
             "rc_support": "",
             "tar_url": "tailscale/tailscale.tar.gz",
             "title": "tailscale",
-            "version": "0.1.4"
+            "version": "0.1.5"
         },
         {
             "arch": "arm",

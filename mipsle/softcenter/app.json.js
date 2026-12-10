@@ -38,15 +38,15 @@
         },
         {
             "arch": "mipsle",
-            "build_date": "2026-09-20_13:52:02",
+            "build_date": "2026-12-10_12:26:30",
             "description": "tailscale",
             "home_url": "Module_tailscale.asp",
-            "md5": "46c79dd43a537ff1fe5ace1aeb1e45be",
+            "md5": "7d2de8a6dbbd0fbfd495a7da5e50142a",
             "name": "tailscale",
             "rc_support": "",
             "tar_url": "tailscale/tailscale.tar.gz",
             "title": "tailscale",
-            "version": "0.1.4"
+            "version": "0.1.5"
         },
         {
             "arch": "mipsle",
