@@ -40,7 +40,8 @@ get_lang(){
 }
 alias echo_date='echo [$(date -R +${date_format}\ %X)]:'
 tailscale_start(){
-	local subnet subnet1 subnet2 subnet3 args msg
+	local subnet="" subnet1 subnet2 subnet3 msg
+	local accept_routes=false advertise_exit_node=false
 	if [ "$tailscale_enable" == "1" ];then
 		msg=`echo ${JSON_LANG} | /jffs/softcenter/bin/jq -r '."Start"'`
 		echo_date "${msg} tailscaled"
@@ -57,23 +58,25 @@ tailscale_start(){
 			subnet2=`echo $subnet |cut -d. -f2`
 			subnet3=`echo $subnet |cut -d. -f3`
 			subnet="${subnet1}.${subnet2}.${subnet3}.0/24"
-			args=" --advertise-routes=${subnet}"
 			msg=`echo ${JSON_LANG} | /jffs/softcenter/bin/jq -r '."Advertise routing is enabled"'`
 			echo_date "${msg}"
 		fi
 		if [ "$tailscale_accept_routes" == "1" ];then
-			args="${args} --accept-routes=true"
+			accept_routes=true
 			msg=`echo ${JSON_LANG} | /jffs/softcenter/bin/jq -r '."Accept routing is enabled"'`
 			echo_date "${msg}"
 		fi
 		if [ "$tailscale_exit_node" == "1" ];then
-			args="${args} --advertise-exit-node"
+			advertise_exit_node=true
 			msg=`echo ${JSON_LANG} | /jffs/softcenter/bin/jq -r '."Exit node is enabled"'`
 			echo_date "${msg}"
 		fi
 		msg=`echo ${JSON_LANG} | /jffs/softcenter/bin/jq -r '."Start tailscale network connection"'`
 		echo_date "${msg}"
-		/jffs/softcenter/bin/tailscale up --accept-dns=false ${args} &
+		/jffs/softcenter/bin/tailscale up --accept-dns=false \
+			--advertise-routes="$subnet" \
+			--accept-routes="$accept_routes" \
+			--advertise-exit-node="$advertise_exit_node" &
 		msg=`echo ${JSON_LANG} | /jffs/softcenter/bin/jq -r '."Detect tailscale login status"'`
 		echo_date "${msg}"
 		sleep 4s #wait for tailscaled to receive reply
