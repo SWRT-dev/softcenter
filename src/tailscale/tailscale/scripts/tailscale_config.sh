@@ -60,7 +60,8 @@ tailscale_start(){
 			args=" --advertise-routes=${subnet}"
 			msg=`echo ${JSON_LANG} | /jffs/softcenter/bin/jq -r '."Advertise routing is enabled"'`
 			echo_date "${msg}"
-		elif [ "$tailscale_accept_routes" == "1" ];then
+		fi
+		if [ "$tailscale_accept_routes" == "1" ];then
 			args="${args} --accept-routes=true"
 			msg=`echo ${JSON_LANG} | /jffs/softcenter/bin/jq -r '."Accept routing is enabled"'`
 			echo_date "${msg}"
