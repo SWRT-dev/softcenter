@@ -36,14 +36,12 @@
   "Exit node is enabled": "網路出口已啟用",
   "Start tailscale network connection": "啟用tailscale網路連線",
   "Detect tailscale login status": "偵測tailscale登入狀態",
-  "Auto update is enabled": "自動更新已啟用",
   "Setting dnsmasq for tailscale": "設定dnsmasq解析",
   "Tailscale startup completed": "tailscale啟動完畢",
   "Stop tailscale network connection": "關閉tailscale網路連接",
   "Stop": "關閉",
   "Tailscale cannot connect to the server": "tailscale無法連接伺服器",
   "Tailscale has joined the network": "tailscale已加入網絡",
-  "Open web site": "tailscale未加入網路,瀏覽器開啟https://login.tailscale.com/a/router加入網路,此連結在tailscale加入網路完成後下次啟動時自動失效",
-  "Autoupdate": "自動檢查更新tailscale(--auto-update)"
+  "Open web site": "tailscale未加入網路,瀏覽器開啟https://login.tailscale.com/a/router加入網路,此連結在tailscale加入網路完成後下次啟動時自動失效"
 }
 

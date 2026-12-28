@@ -124,9 +124,6 @@ install_now(){
 	if [ -z "$(dbus get tailscale_exit_node)" ];then
 		dbus set tailscale_exit_node="0"
 	fi
-	if [ -z "$(dbus get tailscale_auto_update)" ];then
-		dbus set tailscale_auto_update="0"
-	fi
 	
 	# dbus value
 	echo_date "设置插件默认参数..."

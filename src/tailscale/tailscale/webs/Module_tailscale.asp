@@ -200,7 +200,7 @@ input[type=button]:focus {
 <script>
 var odm = '<% nvram_get("productid"); %>'
 var lan_ipaddr = "<% nvram_get(lan_ipaddr); %>"
-var params_chk = ['tailscale_enable', 'tailscale_ipv4_enable', 'tailscale_ipv6_enable', 'tailscale_advertise_routes', 'tailscale_accept_routes', 'tailscale_exit_node', 'tailscale_auto_update'];
+var params_chk = ['tailscale_enable', 'tailscale_ipv4_enable', 'tailscale_ipv6_enable', 'tailscale_advertise_routes', 'tailscale_accept_routes', 'tailscale_exit_node'];
 var	refresh_flag;
 var count_down;
 var myid;
@@ -666,12 +666,6 @@ function open_alist_hint(itemNum) {
 		_caption = "宣告路由表";
 		return overlib(statusmenu, OFFSETX, 20, OFFSETY, -330, RIGHT, STICKY, WIDTH, 'width', CAPTION, _caption, CLOSETITLE, '');
 	}
-	if (itemNum == 4) {
-		width = "780px";
-		statusmenu = "&nbsp;&nbsp;&nbsp;&nbsp;<b>自动更新</b>：开启该功能后，可以自动更新tailscale客户端到最新稳定版<br/><br/>"
-		_caption = "自动更新";
-		return overlib(statusmenu, OFFSETX, 20, OFFSETY, -330, RIGHT, STICKY, WIDTH, 'width', CAPTION, _caption, CLOSETITLE, '');
-	}
 	var tag_name = document.getElementsByTagName('a');
 	for (var i = 0; i < tag_name.length; i++)
 		tag_name[i].onmouseout = nd;
@@ -850,12 +844,6 @@ function set_skin(){
 													<th><a onmouseover="mOver(this, 3)" onmouseout="mOut(this)" class="hintstyle" href="javascript:void(0);" sclang>Exit node</a></th>
 													<td>
 														<input type="checkbox" id="tailscale_exit_node" style="vertical-align:middle;">
-													</td>
-												</tr>
-												<tr>
-													<th><a onmouseover="mOver(this, 4)" onmouseout="mOut(this)" class="hintstyle" href="javascript:void(0);" sclang>Autoupdate</a></th>
-													<td>
-														<input type="checkbox" id="tailscale_auto_update" style="vertical-align:middle;">
 													</td>
 												</tr>
 											</table>
