@@ -1,6 +1,6 @@
 {
-"version":"1.5.9",
-"md5":"0e094dca3ee0a51cf8434fe174501d92",
+"version":"1.6.0",
+"md5":"75d605c849167a90304224f8899b55e6",
 "tar_url":"softcenter/softcenter.tar.gz",
 "home_url":"https://raw.githubusercontent.com/SWRT-dev/softcenter/master"
 }

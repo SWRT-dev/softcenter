@@ -1,5 +1,5 @@
 #! /bin/sh
-VERSION=1.5.9
+VERSION=1.6.0
 ARCH_LIST="arm armng arm64 mips mipsle"
 
 build_package(){

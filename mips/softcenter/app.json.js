@@ -458,7 +458,7 @@
         }
     ],
     "home_url": "https://raw.githubusercontent.com/SWRT-dev/softcenter/master",
-    "md5": "d3e5c3a56f703fdb3f0228d0155277d2",
+    "md5": "ba7fa974950e4cb2b1638a9bad8ac7b5",
     "tar_url": "softcenter/softcenter.tar.gz",
-    "version": "1.5.9"
+    "version": "1.6.0"
 }
