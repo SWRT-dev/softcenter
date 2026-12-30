@@ -60,14 +60,14 @@ tailscale_start(){
 			args=" --advertise-routes=${subnet}"
 			msg=`echo ${JSON_LANG} | /jffs/softcenter/bin/jq -r '."Advertise routing is enabled"'`
 			echo_date "${msg}"
-		elif [ "$tailscale_accept_routes" == "1" ];then
+		fi
+		if [ "$tailscale_accept_routes" == "1" ];then
 			args="${args} --accept-routes=true"
 			msg=`echo ${JSON_LANG} | /jffs/softcenter/bin/jq -r '."Accept routing is enabled"'`
 			echo_date "${msg}"
 		fi
 		if [ "$tailscale_exit_node" == "1" ];then
 			args="${args} --advertise-exit-node"
-			args="${args} --exit-node-allow-lan-access=true"
 			msg=`echo ${JSON_LANG} | /jffs/softcenter/bin/jq -r '."Exit node is enabled"'`
 			echo_date "${msg}"
 		fi
@@ -112,9 +112,16 @@ tailscale_stop(){
 }
 
 check_login_status(){
-	local status info_all msg authurl
-	info_all=`/jffs/softcenter/bin/tailscale status --json`
-	status=`echo ${info_all} | /jffs/softcenter/bin/jq -r .BackendState`
+	local status info_all msg authurl tries
+	tries=30
+	while [ "$tries" -gt 0 ]; do
+		info_all=`/jffs/softcenter/bin/tailscale status --json`
+		status=`echo ${info_all} | /jffs/softcenter/bin/jq -r .BackendState`
+		case "$status" in Running|Starting|Stopped|NeedsLogin|NeedsMachineAuth) break ;; esac
+		tries=$((tries - 1))
+		sleep 1
+	done
+
 	if [ "$status" == "NoState" -o "$status" == "Stopped" ]; then
 		msg=`echo ${JSON_LANG} | /jffs/softcenter/bin/jq -r '."Tailscale cannot connect to the server"'`
 		echo_date "${msg}"

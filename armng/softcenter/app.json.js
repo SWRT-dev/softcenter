@@ -38,15 +38,15 @@
         },
         {
             "arch": "armng",
-            "build_date": "2026-12-10_12:26:29",
+            "build_date": "2026-12-30_10:23:33",
             "description": "tailscale",
             "home_url": "Module_tailscale.asp",
-            "md5": "b02243e38889b2fbaa5fcf6e26929745",
+            "md5": "5a3dcbd9733e557eb38b432caf220dd2",
             "name": "tailscale",
             "rc_support": "",
             "tar_url": "tailscale/tailscale.tar.gz",
             "title": "tailscale",
-            "version": "0.1.5"
+            "version": "0.1.6"
         },
         {
             "arch": "armng",

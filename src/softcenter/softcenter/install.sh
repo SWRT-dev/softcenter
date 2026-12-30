@@ -75,6 +75,7 @@ install_now() {
 		mkdir -p /jffs/softcenter/configs/
 		mkdir -p /jffs/softcenter/webs/
 		mkdir -p /jffs/softcenter/res/
+		mkdir -p /jffs/softcenter/perp/
 		
 		# remove useless files
 		[ -L "/jffs/configs/profile" ] && rm -rf /jffs/configs/profile
@@ -82,8 +83,8 @@ install_now() {
 		# coping files
 		cp -rf /tmp/softcenter/webs/* /jffs/softcenter/webs/
 		cp -rf /tmp/softcenter/res/* /jffs/softcenter/res/
-
-		#cp -rf /tmp/softcenter/init.d/* /jffs/softcenter/init.d/
+		cp -rf /tmp/softcenter/perp/. /jffs/softcenter/perp/
+		cp -rf /tmp/softcenter/init.d/* /jffs/softcenter/init.d/
 		cp -rf /tmp/softcenter/bin/* /jffs/softcenter/bin/
 		cp -rf /tmp/softcenter/scripts/* /jffs/softcenter/scripts
 		cp -rf /tmp/softcenter/.soft_ver /jffs/softcenter/
@@ -109,8 +110,9 @@ install_now() {
 		fi
 		cd /jffs/softcenter/scripts && ln -sf ks_app_install.sh ks_app_remove.sh
 		chmod 755 /jffs/softcenter/bin/*
-		#chmod 755 /jffs/softcenter/init.d/*
+		chmod 755 /jffs/softcenter/init.d/*
 		chmod 755 /jffs/softcenter/scripts/*
+		chmod 755 /jffs/softcenter/perp/perp.sh
 
 		# remove install package
 		rm -rf /tmp/softcenter

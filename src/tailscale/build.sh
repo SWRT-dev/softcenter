@@ -1,12 +1,12 @@
 #!/bin/sh
 
 MODULE=tailscale
-VERSION=0.1.5
+VERSION=0.1.6
 TITLE="tailscale"
 DESCRIPTION="tailscale"
 HOME_URL=Module_tailscale.asp
 ARCH_LIST="arm armng arm64 mips mipsle"
-FILE_LIST="tailscale tailscaled"
+FILE_LIST="tailscaled"
 
 # Check and include base
 DIR="$( cd "$( dirname "$BASH_SOURCE[0]" )" && pwd )"
