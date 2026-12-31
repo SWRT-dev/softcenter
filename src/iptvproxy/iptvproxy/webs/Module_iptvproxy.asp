@@ -254,14 +254,22 @@ function toggle_iface_custom(sid){var sel=E(sid),inp=E(sid+"_custom");if(sel&&in
 function iface_value(sid){var sel=E(sid);if(!sel)return"";if(sel.value==IFACE_CUSTOM){var inp=E(sid+"_custom");return inp?String(inp.value).replace(/^\s+|\s+$/g,""):"";}return sel.value;}
 function show_router_state(){var mr='<% nvram_get("mr_enable_x"); %>',mode=E("iptvproxy_mode")?E("iptvproxy_mode").value:"igmp";if(mode=="udp"){E("iptvproxy_router_state").innerHTML="就绪（UDP 模式不占用 IGMP）";E("ig_mr_warn").style.display="none";}else if(mr==""||mr=="0"){E("iptvproxy_router_state").innerHTML="就绪";E("ig_mr_warn").style.display="none";}else{E("iptvproxy_router_state").innerHTML="未就绪：固件自身的「启动组播路由」已开启";E("ig_mr_warn").style.display="";}}
 function register_event(){$("#iptvproxy_upstream").change(function(){toggle_iface_custom("iptvproxy_upstream");});$("#iptvproxy_downstream").change(function(){toggle_iface_custom("iptvproxy_downstream");});$("#iptvproxy_mode").change(function(){toggle_mode_fields();});$(document).on("change","#iptvproxy_master_enable",function(){save(this.checked?1:0);});$("#LoadingBar").on("click",function(e){if(e.target===this)count_down=-1;});}
+function check_status2(id){
+	$.ajax({type:"POST",async:true,cache:false,url:"/_result/"+id,dataType:"json",success:function(response){
+		if(typeof response.result == "number"){setTimeout("check_status2("+response.result+");",1000);}else{
+			var parts=String(response.result).split("|"),state=parts[0]||"未知";E("iptvproxy_status").innerHTML=state;updateStatusVisual(state);
+			E("iptvproxy_ifaces").innerHTML=parts.length>1&&parts[1]!=""?parts[1]:"未生成配置";E("iptvproxy_daemon").innerHTML=parts.length>2&&parts[2]!=""?parts[2]:"未知";E("iptvproxy_mode_status").innerHTML=parts.length>3&&parts[3]!=""?parts[3]:"未知";
+			var play=parts.length>4?parts[4]:"";E("iptvproxy_play_url").innerHTML=play!=""?play:"仅 UDP Proxy 模式使用";E("ig_play_row").style.display=play!=""?"":"none";setTimeout("check_status();",10000);}
+	}});
+}
 function check_status(){
 	var id=parseInt(Math.random()*100000000),postData={"id":id,"method":"iptvproxy_config.sh","params":["status"],"fields":""};
 	$.ajax({type:"POST",url:"/_api/",data:JSON.stringify(postData),dataType:"json",success:function(response){
-		var parts=String(response.result).split("|"),state=parts[0]||"未知";E("iptvproxy_status").innerHTML=state;updateStatusVisual(state);
-		E("iptvproxy_ifaces").innerHTML=parts.length>1&&parts[1]!=""?parts[1]:"未生成配置";E("iptvproxy_daemon").innerHTML=parts.length>2&&parts[2]!=""?parts[2]:"未知";E("iptvproxy_mode_status").innerHTML=parts.length>3&&parts[3]!=""?parts[3]:"未知";
-		var play=parts.length>4?parts[4]:"";E("iptvproxy_play_url").innerHTML=play!=""?play:"仅 UDP Proxy 模式使用";E("ig_play_row").style.display=play!=""?"":"none";
-	},error:function(){E("iptvproxy_status").innerHTML="查询失败";updateStatusVisual("查询失败");E("iptvproxy_ifaces").innerHTML="查询失败";E("iptvproxy_daemon").innerHTML="查询失败";E("iptvproxy_mode_status").innerHTML="查询失败";E("iptvproxy_play_url").innerHTML="查询失败";}});
-	setTimeout("check_status();",10000);
+		if(typeof response.result == "number"){check_status2(response.result);}else{
+			var parts=String(response.result).split("|"),state=parts[0]||"未知";E("iptvproxy_status").innerHTML=state;updateStatusVisual(state);
+			E("iptvproxy_ifaces").innerHTML=parts.length>1&&parts[1]!=""?parts[1]:"未生成配置";E("iptvproxy_daemon").innerHTML=parts.length>2&&parts[2]!=""?parts[2]:"未知";E("iptvproxy_mode_status").innerHTML=parts.length>3&&parts[3]!=""?parts[3]:"未知";
+			var play=parts.length>4?parts[4]:"";E("iptvproxy_play_url").innerHTML=play!=""?play:"仅 UDP Proxy 模式使用";E("ig_play_row").style.display=play!=""?"":"none";setTimeout("check_status();",10000);}
+	},error:function(){E("iptvproxy_status").innerHTML="查询失败";updateStatusVisual("查询失败");E("iptvproxy_ifaces").innerHTML="查询失败";E("iptvproxy_daemon").innerHTML="查询失败";E("iptvproxy_mode_status").innerHTML="查询失败";E("iptvproxy_play_url").innerHTML="查询失败";setTimeout("check_status();",10000);}});
 }
 function save(flag){
 	var db_iptvproxy={};db_iptvproxy["iptvproxy_enable"]=flag?String(flag):"0";
