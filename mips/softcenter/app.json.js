@@ -74,10 +74,10 @@
         },
         {
             "arch": "mips",
-            "build_date": "2026-12-31_11:53:08",
+            "build_date": "2026-12-31_12:13:34",
             "description": "统一管理 IGMP Proxy 与 UDP Proxy（udpxy），把运营商 IPTV 组播转发进内网或转成 HTTP 单播播放",
             "home_url": "Module_iptvproxy.asp",
-            "md5": "7a2eb12dc0efb0af31daf7b9cc5195b0",
+            "md5": "1791e5d0baeee4fd132c3099b372abf6",
             "name": "iptvproxy",
             "rc_support": "",
             "tar_url": "iptvproxy/iptvproxy.tar.gz",
