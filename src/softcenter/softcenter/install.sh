@@ -108,6 +108,9 @@ install_now() {
 		if [ -f "/usr/sbin/sc_auth" ];then
 			cd /jffs/softcenter/bin && rm -rf sc_auth && ln -sf /usr/sbin/sc_auth sc_auth
 		fi
+		if [ -f "/usr/sbin/perpd" ];then
+			cd /jffs/softcenter/bin && rm -rf perpboot perpctl perpd perphup perpls perpok perpstat tinylog
+		fi
 		cd /jffs/softcenter/scripts && ln -sf ks_app_install.sh ks_app_remove.sh
 		chmod 755 /jffs/softcenter/bin/*
 		chmod 755 /jffs/softcenter/init.d/*

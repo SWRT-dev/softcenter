@@ -74,6 +74,18 @@
         },
         {
             "arch": "arm64",
+            "build_date": "2026-12-31_11:53:08",
+            "description": "统一管理 IGMP Proxy 与 UDP Proxy（udpxy），把运营商 IPTV 组播转发进内网或转成 HTTP 单播播放",
+            "home_url": "Module_iptvproxy.asp",
+            "md5": "25989c40c3a78bf4473f620eb170ffd9",
+            "name": "iptvproxy",
+            "rc_support": "",
+            "tar_url": "iptvproxy/iptvproxy.tar.gz",
+            "title": "IPTV Proxy",
+            "version": "2.1.2"
+        },
+        {
+            "arch": "arm64",
             "build_date": "2026-05-28_21:59:06",
             "description": "局域网网速测试工具",
             "home_url": "Module_speedtest.asp",
@@ -470,7 +482,7 @@
         }
     ],
     "home_url": "https://raw.githubusercontent.com/SWRT-dev/softcenter/master",
-    "md5": "4232ad52b830b61ef98eeda9d17490e7",
+    "md5": "539f8622db92115ff7c167a68ea97349",
     "tar_url": "softcenter/softcenter.tar.gz",
     "version": "1.6.0"
 }
